@@ -194,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
 
-                const response = await fetch("http://localhost:3000/api/contact", {
+                const response = await fetch("/.netlify/functions/contact", {
 
                     method: "POST",
 
