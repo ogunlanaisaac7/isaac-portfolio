@@ -29,7 +29,17 @@ exports.handler = async (event) => {
             }
         );
 
-        const result = await response.json();
+        const responseText = await response.text();
+
+let result;
+
+try {
+    result = JSON.parse(responseText);
+} catch {
+    throw new Error(
+        `FormSubmit returned HTML instead of JSON. HTTP status: ${response.status}. Response: ${responseText.slice(0, 200)}`
+    );
+}
 
         if (!response.ok || result.success === "false" || result.success === false) {
     throw new Error(result.message || JSON.stringify(result));
