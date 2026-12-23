@@ -194,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
 
-                const response = await fetch("/.netlify/functions/contact", {
+                const response = await fetch("https://formsubmit.co/ajax/ogunlanaisaac7@gmail.com", {
 
                     method: "POST",
 
