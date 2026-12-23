@@ -2,26 +2,55 @@ exports.handler = async (event) => {
     if (event.httpMethod !== "POST") {
         return {
             statusCode: 405,
-            body: JSON.stringify({ message: "Method not allowed" })
+            body: JSON.stringify({
+                success: false,
+                message: "Method not allowed"
+            })
         };
     }
 
     try {
         const data = JSON.parse(event.body);
 
+        const response = await fetch(
+            "https://formsubmit.co/ajax/ogunlanaisaac7@gmail.com",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    name: data.name,
+                    email: data.email,
+                    subject: data.subject,
+                    message: data.message
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.success !== "true") {
+            throw new Error("Email service failed");
+        }
+
         return {
             statusCode: 200,
             body: JSON.stringify({
                 success: true,
-                message: "Contact request received!"
+                message: "Message sent successfully!"
             })
         };
+
     } catch (error) {
+        console.error(error);
+
         return {
-            statusCode: 400,
+            statusCode: 500,
             body: JSON.stringify({
                 success: false,
-                message: "Invalid request"
+                message: "Could not send your message."
             })
         };
     }
