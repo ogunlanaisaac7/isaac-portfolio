@@ -44,14 +44,14 @@ exports.handler = async (event) => {
         };
 
     } catch (error) {
-        console.error(error);
+    console.error("Contact function error:", error);
 
-        return {
-            statusCode: 500,
-            body: JSON.stringify({
-                success: false,
-                message: "Could not send your message."
-            })
-        };
-    }
+    return {
+        statusCode: 500,
+        body: JSON.stringify({
+            success: false,
+            message: error.message
+        })
+    };
+}
 };
