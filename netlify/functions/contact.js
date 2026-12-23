@@ -31,9 +31,9 @@ exports.handler = async (event) => {
 
         const result = await response.json();
 
-        if (!response.ok || result.success !== "true") {
-            throw new Error("Email service failed");
-        }
+        if (!response.ok || result.success === "false" || result.success === false) {
+    throw new Error(result.message || JSON.stringify(result));
+}
 
         return {
             statusCode: 200,

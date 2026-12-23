@@ -226,7 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 console.error("Contact form error:", error);
 
                 formStatus.textContent =
-                    "Could not send your message. Please try again.";
+            error.message || "Could not send your message. Please try again.";
 
                 formStatus.style.color = "#ff6b8a";
 
